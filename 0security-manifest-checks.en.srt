@@ -1,0 +1,76 @@
+1
+00:00:00,000 --> 00:00:04,500
+[Soft electronic music]
+Lint passed. Did the fix work?
+
+2
+00:00:04,600 --> 00:00:07,700
+The operator wants host networking
+turned off for a Kubernetes Pod.
+
+3
+00:00:07,800 --> 00:00:11,300
+Two controls must stay off on both commits.
+These are hostPID and hostIPC.
+
+4
+00:00:11,400 --> 00:00:14,000
+The first edit changes only the image.
+
+5
+00:00:14,100 --> 00:00:17,900
+Lint passes. Host networking is still on,
+so the CLI reports UNRESOLVED.
+
+6
+00:00:18,000 --> 00:00:20,700
+The next edit turns host networking off.
+
+7
+00:00:20,800 --> 00:00:24,500
+Both controls stay off.
+The manifest check passes.
+
+8
+00:00:24,600 --> 00:00:27,300
+Another edit turns host networking off
+and enables host PID sharing.
+
+9
+00:00:27,400 --> 00:00:31,500
+The CLI reports a regression in host-pid,
+even though lint passed.
+
+10
+00:00:31,600 --> 00:00:35,300
+Only a passing comparison adds a line
+to the pull request’s Checks section.
+
+11
+00:00:35,400 --> 00:00:39,500
+It names the target and both commits,
+and counts the controls that passed.
+
+12
+00:00:39,600 --> 00:00:42,400
+Now the fields pass, but lint fails.
+
+13
+00:00:42,500 --> 00:00:45,900
+The check is advisory.
+The pull request stays in draft.
+
+14
+00:00:46,000 --> 00:00:49,200
+Run all four cases locally with
+node scripts/native-demo.mjs
+
+15
+00:00:49,300 --> 00:00:52,100
+Git commits are real. Model replies,
+lint and publishing are simulated.
+
+16
+00:00:52,200 --> 00:00:55,000
+222 tests passed. 32 optional release
+scenarios were skipped.
